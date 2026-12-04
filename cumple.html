@@ -237,6 +237,140 @@
             color: var(--texto);
         }
 
+        .planJuegos p {
+            margin: 0;
+            font-size: 0.9em;
+            line-height: 1.4;
+            color: #e6e2f7;
+        }
+        .listaMusica {
+            margin-top: 12px;
+            white-space: normal;
+            text-align: center;
+        }
+
+        .botonCarta {
+            width: 100%;
+            margin-top: 12px;
+            border: 1px solid var(--borde);
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        body:has(.modalCarta[open]) {
+            overflow: hidden;
+        }
+        .modalCarta {
+            width: calc(100% - 24px);
+            max-width: 560px;
+            max-height: calc(100vh - 24px);
+            max-height: calc(100dvh - 24px);
+            padding: 0;
+            border: 1px solid var(--borde);
+            border-radius: 22px;
+            background: #17122f;
+            color: var(--texto);
+            overflow: hidden;
+        }
+        .modalCarta[open] {
+            display: flex;
+            flex-direction: column;
+        }
+        .modalCarta::backdrop {
+            background: rgba(5, 3, 15, 0.75);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .cabeceraCarta {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 16px 12px;
+            border-bottom: 1px solid var(--borde);
+        }
+        .cabeceraCarta h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.3em;
+            margin: 0 0 4px;
+        }
+        .cabeceraCarta p {
+            margin: 0;
+            font-size: 0.85em;
+            line-height: 1.4;
+            color: var(--texto-suave);
+        }
+        .cabeceraCarta strong {
+            color: var(--acento-2);
+        }
+        .cerrarCarta {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--texto);
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        .cuerpoCarta {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 4px 16px 16px;
+            text-align: left;
+        }
+        .cuerpoCarta h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.05em;
+            color: var(--acento-2);
+            margin: 16px 0 6px;
+        }
+        .cuerpoCarta .notaSeccion {
+            margin: 0 0 6px;
+            font-size: 0.82em;
+            color: var(--texto-suave);
+        }
+        .platos {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .platos li {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.9em;
+            line-height: 1.35;
+        }
+        .platos .fila {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .platos .plato {
+            font-weight: 500;
+        }
+        .platos .precio {
+            flex: none;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .platos .descripcion {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.88em;
+            color: var(--texto-suave);
+        }
+        .pieCarta {
+            margin: 16px 0 0;
+            font-size: 0.82em;
+            line-height: 1.4;
+            color: var(--texto-suave);
+        }
+
         .confirmar {
             margin-top: 10px;
             padding: 10px;
@@ -297,14 +431,200 @@
             <h2>¿Cómo es?</h2>
             <ul class="lista">
                 <li><span class="icono">👥</span><span>El piso de arriba del café está <strong>reservado solo para nosotros</strong>.</span></li>
-                <li><span class="icono">🍕</span><span>En la carta hay pizza, otras comidas y tragos con alcohol. Cada uno paga lo suyo.</span></li>
-                <li><span class="icono">🏷️</span><span>Por mi cumple <strong>nos hacen un descuento</strong>. Todavía no tengo la carta completa.</span></li>
+                <li><span class="icono">🏷️</span><span>Por mi cumple <strong>tenemos un 10 % de descuento en la comida</strong>.</span></li>
             </ul>
+            <button type="button" class="boton secundario botonCarta" id="abrirCarta" aria-haspopup="dialog">📋 Ver la carta con precios</button>
+        </section>
+
+        <section class="tarjeta planJuegos">
+            <h2>¿Jugamos algo? 🎲</h2>
+            <p>Además de cenar y charlar, la idea es que podamos jugar algo (si pinta). Si tenés un juego de mesa o de cartas que te guste, traelo y lo probamos.</p>
+            <a href="https://open.spotify.com/playlist/6BFjZX8advigKYxbM7gJAG" target="_blank" rel="noopener" class="boton secundario listaMusica">🎵 Playlist en Spotify</a>
         </section>
 
         <div class="confirmar">
             <p>Por favor, confirmame si venís 🙏</p>
         </div>
     </main>
+
+    <dialog class="modalCarta" id="modalCarta" aria-labelledby="tituloCarta">
+        <div class="cabeceraCarta">
+            <div>
+                <h2 id="tituloCarta">Carta del Gran Caffe Vergnano</h2>
+                <p>Precios al 26/11/2026. <strong>Tenemos un 10 % de descuento en la comida.</strong></p>
+            </div>
+            <button type="button" class="cerrarCarta" id="cerrarCarta" aria-label="Cerrar la carta">✕</button>
+        </div>
+        <div class="cuerpoCarta">
+            <h3>Cafetería</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">1882 Espresso</span><span class="precio">$4.500</span></div></li>
+                <li><div class="fila"><span class="plato">Espreso doble</span><span class="precio">$5.800</span></div></li>
+                <li><div class="fila"><span class="plato">Café americano</span><span class="precio">$5.000</span></div></li>
+                <li><div class="fila"><span class="plato">Café americano doble</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Cappuccino</span><span class="precio">$6.200</span></div></li>
+                <li><div class="fila"><span class="plato">Café con leche</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Flat white</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Mocaccino</span><span class="precio">$6.800</span></div></li>
+                <li><div class="fila"><span class="plato">1882 Chocolatada con crema</span><span class="precio">$6.800</span></div></li>
+                <li><div class="fila"><span class="plato">Submarino</span><span class="precio">$6.200</span></div></li>
+                <li><div class="fila"><span class="plato">Submarino con crema</span><span class="precio">$6.500</span></div></li>
+                <li><div class="fila"><span class="plato">Té nacional</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Té importado</span><span class="precio">$5.500</span></div></li>
+            </ul>
+
+            <h3>Cafés especiales</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Marocchino, Nocciolino, Canellino y Babycino (kids)</span><span class="precio">$8.800 cada uno</span></div></li>
+            </ul>
+
+            <h3>Desayunos</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Vergnano</span><span class="precio">$20.500</span></div><span class="descripcion">Cappuccino, fruta de estación, croissant y jugo de frutas.</span></li>
+                <li><div class="fila"><span class="plato">Continental</span><span class="precio">$19.500</span></div><span class="descripcion">Expresso doble, croissant, tostadas, manteca, mermelada, dulce de leche y jugo de frutas de estación.</span></li>
+                <li><div class="fila"><span class="plato">Americano</span><span class="precio">$22.500</span></div><span class="descripcion">Expresso doble con crema, croissant, tostadas, manteca, dulce de leche, mermelada, jamón y queso, y jugo de frutas de estación.</span></li>
+            </ul>
+
+            <h3>Tostados</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Jamón cocido y queso</span><span class="precio">$13.500</span></div></li>
+                <li><div class="fila"><span class="plato">Jamón crudo y queso</span><span class="precio">$14.500</span></div></li>
+                <li><div class="fila"><span class="plato">Jamón, queso y tomate</span><span class="precio">$12.900</span></div></li>
+                <li><div class="fila"><span class="plato">Medialuna con jamón y queso</span><span class="precio">$7.500</span></div></li>
+            </ul>
+
+            <h3>Sándwiches especiales</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Bagel salmón, Vegetariano, Milanesa clásica, Tuna sandwich, De granja, Lomo y Mediterráneo</span><span class="precio">$23.900 cada uno</span></div></li>
+            </ul>
+
+            <h3>Para empezar</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Tabla de fiambres y quesos</span><span class="precio">$28.900</span></div></li>
+                <li><div class="fila"><span class="plato">Tortilla de papa y cebolla</span><span class="precio">$20.500</span></div></li>
+                <li><div class="fila"><span class="plato">Huevos revueltos con salmón ahumado y palta</span><span class="precio">$22.000</span></div></li>
+                <li><div class="fila"><span class="plato">Omelette de jamón y queso</span><span class="precio">$18.500</span></div></li>
+                <li><div class="fila"><span class="plato">Empanadas (carne, pollo, jamón y queso)</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Avocados (salmón, panceta)</span><span class="precio">$25.500</span></div></li>
+                <li><div class="fila"><span class="plato">Sopa del día (verduras, calabaza)</span><span class="precio">$12.500</span></div></li>
+            </ul>
+
+            <h3>Ensaladas</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Caesar</span><span class="precio">$23.900</span></div><span class="descripcion">Hojas verdes, parmesano, croutones con aderezo caesar y pollo grillado.</span></li>
+                <li><div class="fila"><span class="plato">Tuna salad</span><span class="precio">$22.500</span></div><span class="descripcion">Hojas verdes, arroz yamaní, atún, tomate, palta y olivas.</span></li>
+                <li><div class="fila"><span class="plato">Di Campagna</span><span class="precio">$21.900</span></div><span class="descripcion">Pollo salteado en oliva, rúcula, penne rigate, tomates, panceta y hojas de parmesano.</span></li>
+                <li><div class="fila"><span class="plato">Gran salmón</span><span class="precio">$25.500</span></div><span class="descripcion">Hojas verdes, salmón ahumado, huevo mollet, queso blanco al ciboulette y semillas.</span></li>
+                <li><div class="fila"><span class="plato">Caprese</span><span class="precio">$17.900</span></div><span class="descripcion">Muzzarella, tomates, albahaca y aceite de oliva.</span></li>
+            </ul>
+
+            <h3>Tartas caseras</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Calabaza y parmesano, Calabaza y espinaca, Pollo, puerro y queso brie, Capresse y Atún</span><span class="precio">$18.900 cada una</span></div><span class="descripcion">Con masa hojaldrada y crocante, acompañadas con mix de verdes.</span></li>
+            </ul>
+
+            <h3>Pizzas</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Margherita</span><span class="precio">$17.500</span></div><span class="descripcion">Tomate, muzzarella, albahaca, olivas y orégano.</span></li>
+                <li><div class="fila"><span class="plato">Fugazzeta</span><span class="precio">$16.500</span></div><span class="descripcion">Cebolla y queso muzzarella.</span></li>
+                <li><div class="fila"><span class="plato">Parmesana</span><span class="precio">$19.500</span></div><span class="descripcion">Muzzarella, prosciutto y parmesano.</span></li>
+                <li><div class="fila"><span class="plato">Formaggi</span><span class="precio">$19.500</span></div><span class="descripcion">Tomate, muzzarella, roquefort, parmesano, gruyère y olivas.</span></li>
+            </ul>
+
+            <h3>Grill, con guarnición</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Ojo de bife</span><span class="precio">$33.900</span></div></li>
+                <li><div class="fila"><span class="plato">Bife de chorizo</span><span class="precio">$31.900</span></div></li>
+                <li><div class="fila"><span class="plato">Milanesa napolitana</span><span class="precio">$26.000</span></div></li>
+                <li><div class="fila"><span class="plato">Milanesa a caballo</span><span class="precio">$24.000</span></div></li>
+                <li><div class="fila"><span class="plato">Pollo grillé</span><span class="precio">$21.900</span></div></li>
+                <li><div class="fila"><span class="plato">Medallón de lomo</span><span class="precio">$29.500</span></div></li>
+            </ul>
+
+            <h3>Pescados</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Pesca del día con arroz y vegetales</span><span class="precio">$32.000</span></div></li>
+                <li><div class="fila"><span class="plato">Merluza a la romana con papas fritas</span><span class="precio">$25.000</span></div></li>
+            </ul>
+
+            <h3>Pastas artesanales</h3>
+            <p class="notaSeccion">Se acompañan con la salsa que elijas.</p>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Spaghetti pomodoro y basílico</span><span class="precio">$17.500</span></div></li>
+                <li><div class="fila"><span class="plato">Fettuccini a la carbonara</span><span class="precio">$18.000</span></div></li>
+                <li><div class="fila"><span class="plato">Ravioles de espinaca y ricota</span><span class="precio">$17.500</span></div></li>
+                <li><div class="fila"><span class="plato">Canelones (acelga y pollo)</span><span class="precio">$17.500</span></div></li>
+                <li><div class="fila"><span class="plato">Agnolotti capresse</span><span class="precio">$17.500</span></div></li>
+                <li><div class="fila"><span class="plato">Risotto de la casa</span><span class="precio">$17.500</span></div></li>
+                <li><div class="fila"><span class="plato">Tagliatelle al salmón</span><span class="precio">$22.000</span></div></li>
+                <li><div class="fila"><span class="plato">Lasagna de la nona</span><span class="precio">$18.500</span></div></li>
+                <li><div class="fila"><span class="plato">Pollo a la ischitana</span><span class="precio">$19.700</span></div></li>
+            </ul>
+
+            <h3>Hamburguesas</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">De la casa</span><span class="precio">$23.000</span></div><span class="descripcion">100 % ternera (160 g), cheddar, tomate, cebolla caramelizada y mostaza, en pan recién horneado.</span></li>
+                <li><div class="fila"><span class="plato">1882</span><span class="precio">$24.900</span></div><span class="descripcion">Doble medallón de ternera con muzzarella, panceta, huevo y pimientos asados y frescos, en pan recién horneado.</span></li>
+                <li><div class="fila"><span class="plato">Chicken burguer</span><span class="precio">$21.900</span></div><span class="descripcion">Pechuga de pollo con queso fresco, cebolla caramelizada, lechuga y tomate.</span></li>
+            </ul>
+
+            <h3>Bebidas</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Agua mineral</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Gaseosas y aguas saborizadas</span><span class="precio">$5.500</span></div></li>
+                <li><div class="fila"><span class="plato">Jugo de naranja y limonadas</span><span class="precio">$7.500</span></div></li>
+                <li><div class="fila"><span class="plato">Licuados</span><span class="precio">$8.800</span></div></li>
+                <li><div class="fila"><span class="plato">Berry Go Round</span><span class="precio">$9.500</span></div><span class="descripcion">Batido de frambuesa, frutillas y arándanos.</span></li>
+                <li><div class="fila"><span class="plato">Son of a Peach</span><span class="precio">$9.000</span></div><span class="descripcion">Batido de duraznos y frutillas.</span></li>
+            </ul>
+
+            <h3>Cervezas y aperitivos</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Heineken, Stella Artois</span><span class="precio">$7.500</span></div></li>
+                <li><div class="fila"><span class="plato">Miller (473 cc)</span><span class="precio">$6.500</span></div></li>
+                <li><div class="fila"><span class="plato">Corona (330 cc)</span><span class="precio">$7.800</span></div></li>
+                <li><div class="fila"><span class="plato">Quilmes (330 cc)</span><span class="precio">$6.500</span></div></li>
+                <li><div class="fila"><span class="plato">Martini (rosso, dry), Campari, Fernet Branca, Aperol Spritz y Negroni</span><span class="precio">$11.500 cada uno</span></div></li>
+            </ul>
+
+            <h3>Dulces y postres</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Cheesecake frutos rojos</span><span class="precio">$12.000</span></div></li>
+                <li><div class="fila"><span class="plato">Cheesecake maracuyá</span><span class="precio">$11.500</span></div></li>
+                <li><div class="fila"><span class="plato">Cheesecake Oreo</span><span class="precio">$11.000</span></div></li>
+                <li><div class="fila"><span class="plato">Budín de zanahoria, de limón y de naranja</span><span class="precio">$7.500 cada uno</span></div></li>
+            </ul>
+
+            <h3>Clásicos argentinos</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Chocotorta</span><span class="precio">$11.000</span></div></li>
+                <li><div class="fila"><span class="plato">Panqueque de dulce de leche</span><span class="precio">$9.500</span></div></li>
+                <li><div class="fila"><span class="plato">Ensalada de frutas</span><span class="precio">$10.800</span></div></li>
+                <li><div class="fila"><span class="plato">Flan casero</span><span class="precio">$5.000</span></div></li>
+                <li><div class="fila"><span class="plato">Flan mixto (con dulce de leche y crema)</span><span class="precio">$6.200</span></div></li>
+                <li><div class="fila"><span class="plato">Queso y dulce</span><span class="precio">$5.500</span></div></li>
+            </ul>
+
+            <h3>Especialidades</h3>
+            <ul class="platos">
+                <li><div class="fila"><span class="plato">Panqueque de manzana quemado al rhum</span><span class="precio">$12.500</span></div></li>
+                <li><div class="fila"><span class="plato">Cuadrado de manzana</span><span class="precio">$11.500</span></div></li>
+                <li><div class="fila"><span class="plato">Lemon pie</span><span class="precio">$11.000</span></div></li>
+            </ul>
+
+            <p class="pieCarta">Consultá por opciones vegetarianas y sin TACC, y avisá si tenés alguna alergia o intolerancia.</p>
+        </div>
+    </dialog>
+
+    <script>
+        const modalCarta = document.getElementById('modalCarta');
+        document.getElementById('abrirCarta').addEventListener('click', () => modalCarta.showModal());
+        document.getElementById('cerrarCarta').addEventListener('click', () => modalCarta.close());
+        modalCarta.addEventListener('click', (evento) => {
+            if (evento.target === modalCarta) {
+                modalCarta.close();
+            }
+        });
+    </script>
 </body>
 </html>
