@@ -384,6 +384,142 @@
             font-weight: 600;
         }
 
+        .tarjetaCuenta {
+            background: linear-gradient(135deg, rgba(255, 184, 107, 0.16), rgba(255, 107, 139, 0.16));
+            border: 1px solid rgba(255, 184, 107, 0.35);
+        }
+        .tarjetaCuenta p {
+            margin: 0;
+            font-size: 0.9em;
+            line-height: 1.4;
+            color: #e6e2f7;
+        }
+        .tarjetaCuenta strong {
+            color: var(--texto);
+        }
+        .botonCuenta {
+            width: 100%;
+            margin-top: 12px;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .cajaCalculo {
+            margin: 12px 0 4px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.84em;
+            line-height: 1.45;
+            color: #e6e2f7;
+        }
+        .cajaCalculo p {
+            margin: 0 0 6px;
+        }
+        .cajaCalculo p:last-child {
+            margin-bottom: 0;
+        }
+        .cajaCalculo strong {
+            color: var(--texto);
+        }
+        .botonFotos {
+            width: 100%;
+            margin-top: 10px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .fotosTicket {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .fotosTicket[hidden] {
+            display: none;
+        }
+        .fotosTicket figure {
+            margin: 0;
+        }
+        .fotosTicket img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+        }
+        .fotosTicket figcaption {
+            margin-top: 4px;
+            font-size: 0.8em;
+            color: var(--texto-suave);
+        }
+        .grupo {
+            margin: 8px 0;
+            padding: 8px 10px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .resaltado {
+            color: var(--acento-2);
+        }
+        .tablaCuenta {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84em;
+            line-height: 1.35;
+        }
+        .tablaCuenta th {
+            padding: 4px 0;
+            font-size: 0.82em;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--texto-suave);
+            text-align: left;
+        }
+        .tablaCuenta td {
+            padding: 5px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: top;
+        }
+        .tablaCuenta .numero {
+            text-align: right;
+            white-space: nowrap;
+            padding-left: 10px;
+        }
+        .tablaCuenta tfoot td {
+            font-weight: 600;
+            border-top: 1px solid var(--borde);
+        }
+        .tablaCuenta .tipo {
+            display: block;
+            font-size: 0.85em;
+            font-weight: 400;
+            color: var(--texto-suave);
+        }
+        .tablaPlatos {
+            font-size: 0.77em;
+        }
+        .tablaPlatos th {
+            vertical-align: bottom;
+        }
+        .tablaPlatos .numero {
+            padding-left: 4px;
+        }
+        .tablaPlatos .cantidad {
+            padding-right: 8px;
+            font-weight: 600;
+        }
+        .tablaPlatos .columnaTransferir {
+            padding-left: 4px;
+            padding-right: 4px;
+            background: rgba(255, 184, 107, 0.14);
+            color: var(--acento-2);
+            font-weight: 700;
+        }
+        .tablaPlatos th.columnaTransferir {
+            white-space: normal;
+            border-radius: 8px 8px 0 0;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .luz {
                 animation: none;
@@ -404,6 +540,12 @@
     <main class="contenedor">
         <h1>¡Festejo mi cumple! 🎉</h1>
         <p class="bajada">Me encantaría que vengas.</p>
+
+        <section class="tarjeta tarjetaCuenta">
+            <h2>🧾 La cuenta del bar</h2>
+            <p>Pagué todo yo. Acá está cada plato y bebida de la cuenta, con el descuento y la propina: eso es <strong>lo que me tienen que transferir</strong> por cada uno.</p>
+            <button type="button" class="boton botonCuenta" id="abrirCuenta" aria-haspopup="dialog">Ver la cuenta y cuánto transferir</button>
+        </section>
 
         <section class="tarjeta">
             <div class="datos">
@@ -616,6 +758,47 @@
         </div>
     </dialog>
 
+    <dialog class="modalCarta" id="modalCuenta" aria-labelledby="tituloCuenta">
+        <div class="cabeceraCarta">
+            <div>
+                <h2 id="tituloCuenta">La cuenta del cumple</h2>
+                <p>Sábado 5/12 en el Gran Caffe Vergnano. La pagué yo, con <strong>15 % de propina</strong> para el mozo.</p>
+            </div>
+            <button type="button" class="cerrarCarta" id="cerrarCuenta" aria-label="Cerrar la cuenta">✕</button>
+        </div>
+        <div class="cuerpoCarta">
+            <div class="cajaCalculo">
+                <p>Fueron dos cuentas: una de la comida, que tenía el <strong>10 % de descuento</strong>, y otra de las bebidas, sin descuento. A las dos les sumé el 15 % de propina.</p>
+                <p><strong>Comida:</strong> precio de lista − 10 % + 15 % = precio de lista × 1,035.</p>
+                <p><strong>Bebidas:</strong> precio de lista + 15 % = precio de lista × 1,15.</p>
+            </div>
+            <button type="button" class="boton secundario botonFotos" id="botonFotos" aria-expanded="false" aria-controls="fotosTicket">📷 Ver fotos del ticket</button>
+            <div class="fotosTicket" id="fotosTicket" hidden>
+                <figure>
+                    <img src="fotos-cumple/ticket-comida.jpg" alt="Ticket de la comida, mesa 31" loading="lazy" width="1100" height="1467">
+                    <figcaption>Comida, mesa 31 (sin el descuento ni la propina).</figcaption>
+                </figure>
+                <figure>
+                    <img src="fotos-cumple/ticket-bebidas.jpg" alt="Ticket de las bebidas, mesa 30" loading="lazy" width="1100" height="1467">
+                    <figcaption>Bebidas, mesa 30 (sin la propina).</figcaption>
+                </figure>
+            </div>
+
+            <h3>Comida</h3>
+            <p class="notaSeccion">Precios de cada uno. <strong class="resaltado">Lo remarcado es lo que me tienen que transferir</strong> por cada uno.</p>
+            <div class="grupo">
+                <table class="tablaCuenta tablaPlatos" id="tablaComida"></table>
+            </div>
+
+            <h3>Bebidas</h3>
+            <p class="notaSeccion">Sin descuento. Los tragos «2x1» vienen de a dos: el precio es por el par, o sea por los dos tragos.</p>
+            <div class="grupo">
+                <table class="tablaCuenta tablaPlatos" id="tablaBebidas"></table>
+            </div>
+            <p class="pieCarta">Las dos cuentas son del 05/12/2026 a las 22:31: la comida, de la mesa 31, y las bebidas, de la mesa 30.</p>
+        </div>
+    </dialog>
+
     <script>
         const modalCarta = document.getElementById('modalCarta');
         document.getElementById('abrirCarta').addEventListener('click', () => modalCarta.showModal());
@@ -625,6 +808,92 @@
                 modalCarta.close();
             }
         });
+
+        const modalCuenta = document.getElementById('modalCuenta');
+        document.getElementById('abrirCuenta').addEventListener('click', () => modalCuenta.showModal());
+        document.getElementById('cerrarCuenta').addEventListener('click', () => modalCuenta.close());
+        modalCuenta.addEventListener('click', (evento) => {
+            if (evento.target === modalCuenta) {
+                modalCuenta.close();
+            }
+        });
+
+        const botonFotos = document.getElementById('botonFotos');
+        const fotosTicket = document.getElementById('fotosTicket');
+        botonFotos.addEventListener('click', () => {
+            const mostrar = fotosTicket.hidden;
+            fotosTicket.hidden = !mostrar;
+            botonFotos.setAttribute('aria-expanded', String(mostrar));
+            botonFotos.textContent = mostrar ? '📷 Ocultar fotos del ticket' : '📷 Ver fotos del ticket';
+        });
+
+        // Todo en centavos para que no haya errores de redondeo.
+        // Comida: lista × 0,9 (descuento) × 1,15 (propina) = × 1,035. Bebidas: lista × 1,15.
+        const calcularConDescuento = (lista) => lista * 90;
+        const calcularConPropina = (lista, conDescuento) => conDescuento ? lista * 1035 / 10 : lista * 115;
+
+        const formatearPesos = (centavos) => {
+            const pesos = centavos / 100;
+            const conDecimales = centavos % 100 !== 0;
+            return '$' + pesos.toLocaleString('es-AR', {
+                minimumFractionDigits: conDecimales ? 2 : 0,
+                maximumFractionDigits: 2
+            });
+        };
+
+        const platosComida = [
+            { cantidad: 2, nombre: 'Agua sin gas', lista: 5500 },
+            { cantidad: 1, nombre: 'Jarrito cortado', lista: 5000 },
+            { cantidad: 5, nombre: 'Papas fritas con cheddar', lista: 16600 },
+            { cantidad: 1, nombre: 'Coca Cola', lista: 5500 },
+            { cantidad: 2, nombre: 'Agnolottis capresse', lista: 17500 },
+            { cantidad: 1, nombre: 'Lasagna de la nona', lista: 18500 },
+            { cantidad: 3, nombre: 'Fettuccini a la carbonara', lista: 18000 },
+            { cantidad: 1, nombre: 'Hamburguesa Vergnano', lista: 23000 },
+            { cantidad: 1, nombre: 'Pizza Parmesana', lista: 19500 },
+            { cantidad: 1, nombre: 'Sprite', lista: 5500 },
+            { cantidad: 1, nombre: 'Jugo de naranja', lista: 7500 },
+            { cantidad: 1, nombre: 'Porción de papas fritas', lista: 7500 },
+            { cantidad: 2, nombre: 'Pizza Margherita', lista: 17500 },
+            { cantidad: 1, nombre: 'Pizza Formaggi', lista: 19500 },
+            { cantidad: 1, nombre: 'Hamburguesa 1882', lista: 24900 }
+        ];
+
+        const aclaracionPar = 'Precio por el par (2 tragos)';
+        const platosBebidas = [
+            { cantidad: 10, nombre: 'Gin tonic 2x1', lista: 14500, aclaracion: aclaracionPar },
+            { cantidad: 2, nombre: 'Cuba Libre 2x1', lista: 14500, aclaracion: aclaracionPar },
+            { cantidad: 1, nombre: 'Fernet con coca 2x1', lista: 14500, aclaracion: aclaracionPar },
+            { cantidad: 2, nombre: 'Quilmes (porrón)', lista: 6500 },
+            { cantidad: 2, nombre: 'Imperial IPA', lista: 6500 }
+        ];
+
+        const escaparHtml = (texto) => texto.replace(/[&<>"]/g, (caracter) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[caracter]));
+
+        const armarTablaPlatos = (platos, conDescuento) => {
+            const encabezado = '<thead><tr><th class="cantidad">Cant.</th><th>Qué</th><th class="numero">Lista</th>'
+                + (conDescuento ? '<th class="numero">−10 %</th>' : '')
+                + '<th class="numero columnaTransferir">A transferir<span class="tipo">+15 % propina</span></th></tr></thead>';
+            const filas = platos.map((plato) =>
+                '<tr><td class="cantidad">' + plato.cantidad + '</td>'
+                + '<td>' + escaparHtml(plato.nombre) + (plato.aclaracion ? '<span class="tipo">' + escaparHtml(plato.aclaracion) + '</span>' : '') + '</td>'
+                + '<td class="numero">' + formatearPesos(plato.lista * 100) + '</td>'
+                + (conDescuento ? '<td class="numero">' + formatearPesos(calcularConDescuento(plato.lista)) + '</td>' : '')
+                + '<td class="numero columnaTransferir">' + formatearPesos(calcularConPropina(plato.lista, conDescuento)) + '</td></tr>'
+            ).join('');
+            const sumar = (calcular) => platos.reduce((suma, plato) => suma + plato.cantidad * calcular(plato.lista), 0);
+            const totalLista = sumar((lista) => lista * 100);
+            const totalConDescuento = sumar(calcularConDescuento);
+            const totalConPropina = sumar((lista) => calcularConPropina(lista, conDescuento));
+            const pie = '<tfoot><tr><td></td><td>Total de la cuenta<span class="tipo">Cantidad × precio, lo que pagué</span></td>'
+                + '<td class="numero">' + formatearPesos(totalLista) + '</td>'
+                + (conDescuento ? '<td class="numero">' + formatearPesos(totalConDescuento) + '</td>' : '')
+                + '<td class="numero columnaTransferir">' + formatearPesos(totalConPropina) + '</td></tr></tfoot>';
+            return encabezado + '<tbody>' + filas + '</tbody>' + pie;
+        };
+
+        document.getElementById('tablaComida').innerHTML = armarTablaPlatos(platosComida, true);
+        document.getElementById('tablaBebidas').innerHTML = armarTablaPlatos(platosBebidas, false);
     </script>
 </body>
 </html>
