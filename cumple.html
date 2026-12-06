@@ -501,12 +501,19 @@
         .tablaPlatos th {
             vertical-align: bottom;
         }
+        .cajaCalculo .cobrado {
+            color: #7ee2a8;
+        }
         .tablaPlatos .numero {
-            padding-left: 4px;
+            padding-left: 2px;
         }
         .tablaPlatos .cantidad {
-            padding-right: 8px;
+            padding-right: 2px;
             font-weight: 600;
+            white-space: nowrap;
+        }
+        .tablaPlatos td.cantidad.completo {
+            color: #7ee2a8;
         }
         .tablaPlatos .columnaTransferir {
             padding-left: 4px;
@@ -771,6 +778,7 @@
                 <p>Fueron dos cuentas: una de la comida, que tenía el <strong>10 % de descuento</strong>, y otra de las bebidas, sin descuento. A las dos les sumé el 15 % de propina.</p>
                 <p><strong>Comida:</strong> precio de lista − 10 % + 15 % = precio de lista × 1,035.</p>
                 <p><strong>Bebidas:</strong> precio de lista + 15 % = precio de lista × 1,15.</p>
+                <p>A medida que me transfieren, en la primera columna voy poniendo cuántos de cada plato ya cobré: en <strong class="cobrado">verde</strong>, los que ya cobré completos.</p>
             </div>
             <button type="button" class="boton secundario botonFotos" id="botonFotos" aria-expanded="false" aria-controls="fotosTicket">📷 Ver fotos del ticket</button>
             <div class="fotosTicket" id="fotosTicket" hidden>
@@ -842,7 +850,7 @@
         };
 
         const platosComida = [
-            { cantidad: 2, nombre: 'Agua sin gas', lista: 5500 },
+            { cantidad: 2, nombre: 'Agua sin gas', lista: 5500, cobrados: 1 },
             { cantidad: 1, nombre: 'Jarrito cortado', lista: 5000 },
             { cantidad: 5, nombre: 'Papas fritas con cheddar', lista: 16600 },
             { cantidad: 1, nombre: 'Coca Cola', lista: 5500 },
@@ -855,13 +863,13 @@
             { cantidad: 1, nombre: 'Jugo de naranja', lista: 7500 },
             { cantidad: 1, nombre: 'Porción de papas fritas', lista: 7500 },
             { cantidad: 2, nombre: 'Pizza Margherita', lista: 17500 },
-            { cantidad: 1, nombre: 'Pizza Formaggi', lista: 19500 },
+            { cantidad: 1, nombre: 'Pizza Formaggi', lista: 19500, cobrados: 1 },
             { cantidad: 1, nombre: 'Hamburguesa 1882', lista: 24900 }
         ];
 
         const aclaracionPar = 'Precio por el par (2 tragos)';
         const platosBebidas = [
-            { cantidad: 10, nombre: 'Gin tonic 2x1', lista: 14500, aclaracion: aclaracionPar },
+            { cantidad: 10, nombre: 'Gin tonic 2x1', lista: 14500, aclaracion: aclaracionPar, cobrados: 2 },
             { cantidad: 2, nombre: 'Cuba Libre 2x1', lista: 14500, aclaracion: aclaracionPar },
             { cantidad: 1, nombre: 'Fernet con coca 2x1', lista: 14500, aclaracion: aclaracionPar },
             { cantidad: 2, nombre: 'Quilmes (porrón)', lista: 6500 },
@@ -870,12 +878,18 @@
 
         const escaparHtml = (texto) => texto.replace(/[&<>"]/g, (caracter) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[caracter]));
 
+        const armarCeldaCobrados = (plato) => {
+            const cobrados = plato.cobrados || 0;
+            const completo = cobrados >= plato.cantidad;
+            return '<td class="cantidad' + (completo ? ' completo' : '') + '">' + cobrados + '/' + plato.cantidad + '</td>';
+        };
+
         const armarTablaPlatos = (platos, conDescuento) => {
-            const encabezado = '<thead><tr><th class="cantidad">Cant.</th><th>Qué</th><th class="numero">Lista</th>'
+            const encabezado = '<thead><tr><th class="cantidad">Cobré<span class="tipo">/ cant.</span></th><th>Qué</th><th class="numero">Lista</th>'
                 + (conDescuento ? '<th class="numero">−10 %</th>' : '')
                 + '<th class="numero columnaTransferir">A transferir<span class="tipo">+15 % propina</span></th></tr></thead>';
             const filas = platos.map((plato) =>
-                '<tr><td class="cantidad">' + plato.cantidad + '</td>'
+                '<tr>' + armarCeldaCobrados(plato)
                 + '<td>' + escaparHtml(plato.nombre) + (plato.aclaracion ? '<span class="tipo">' + escaparHtml(plato.aclaracion) + '</span>' : '') + '</td>'
                 + '<td class="numero">' + formatearPesos(plato.lista * 100) + '</td>'
                 + (conDescuento ? '<td class="numero">' + formatearPesos(calcularConDescuento(plato.lista)) + '</td>' : '')
